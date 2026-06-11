@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.MapsQuiz" parent="Theme.MaterialComponents.DayNight">
+    </style>
+</resources>

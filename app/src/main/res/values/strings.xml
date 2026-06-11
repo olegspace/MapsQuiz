@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">MapsQuiz</string>
+
+    <!-- Москва -->
+    <string name="q_moscow">Какая из достопримечательностей НЕ находится в Москве?</string>
+    <string name="a_moscow_1">Красная площадь</string>
+    <string name="a_moscow_2">Эрмитаж</string>
+    <string name="a_moscow_3">Большой театр</string>
+    <string name="a_moscow_4">Останкинская башня</string>
+    <string name="correct_moscow">Верно! Эрмитаж находится в Санкт-Петербурге.</string>
+
+    <!-- Париж -->
+    <string name="q_paris">Как называется самая известная башня Парижа?</string>
+    <string name="a_paris_1">Биг-Бен</string>
+    <string name="a_paris_2">Пизанская башня</string>
+    <string name="a_paris_3">Эйфелева башня</string>
+    <string name="a_paris_4">Останкинская башня</string>
+    <string name="correct_paris">Верно! Эйфелева башня — символ Парижа, построена в 1889 году.</string>
+
+    <!-- Токио -->
+    <string name="q_tokyo">Какой вулкан является символом Японии и виден из Токио?</string>
+    <string name="a_tokyo_1">Этна</string>
+    <string name="a_tokyo_2">Везувий</string>
+    <string name="a_tokyo_3">Кракатау</string>
+    <string name="a_tokyo_4">Фудзияма</string>
+    <string name="correct_tokyo">Верно! Фудзияма — священная гора Японии высотой 3776 м.</string>
+
+    <!-- Нью-Йорк -->
+    <string name="q_newyork">Какой подарок Франция преподнесла Нью-Йорку?</string>
+    <string name="a_newyork_1">Биг-Бен</string>
+    <string name="a_newyork_2">Статую Свободы</string>
+    <string name="a_newyork_3">Центральный парк</string>
+    <string name="a_newyork_4">Бруклинский мост</string>
+    <string name="correct_newyork">Верно! Статуя Свободы была подарена Францией в 1886 году.</string>
+
+    <!-- Кнопки -->
+    <string name="btn_continue">Продолжить</string>
+    <string name="correct_title">Верно!</string>
+    <string name="wrong_title">Неверно!</string>
+</resources>
