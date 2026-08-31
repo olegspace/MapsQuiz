@@ -1,6 +1,8 @@
 package com.revin.mapsquiz;
 
 import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -31,67 +33,63 @@ public class QuizActivity extends AppCompatActivity {
         ivD  = findViewById(R.id.ivD);
 
         String city = getIntent().getStringExtra("city");
-        String correctComment = "";
+        tvCity.setText(city);
 
+        // Загружаем данные из БД
+        DBHelper dbHelper = new DBHelper(this);
+        SQLiteDatabase database = dbHelper.getWritableDatabase();
+
+        // Получаем вопрос для города
+        Cursor questionCursor = database.rawQuery(
+                "SELECT _id, question, correct_answer, correct_comment FROM questions WHERE city = ?",
+                new String[]{city});
+        questionCursor.moveToFirst();
+
+        int questionId = questionCursor.getInt(0);
+        String questionText = questionCursor.getString(1);
+        correctAnswer = questionCursor.getInt(2);
+        String correctComment = questionCursor.getString(3);
+        questionCursor.close();
+
+        tvQuestion.setText(questionText);
+
+        // Получаем ответы для этого вопроса
+        Cursor answerCursor = database.rawQuery(
+                "SELECT answer_text FROM answers WHERE question_id = ?",
+                new String[]{String.valueOf(questionId)});
+
+        answerCursor.moveToFirst();
+        btnA.setText(answerCursor.getString(0)); answerCursor.moveToNext();
+        btnB.setText(answerCursor.getString(0)); answerCursor.moveToNext();
+        btnC.setText(answerCursor.getString(0)); answerCursor.moveToNext();
+        btnD.setText(answerCursor.getString(0));
+        answerCursor.close();
+
+        // Изображения остаются как прежде
         switch (city) {
             case "Москва":
-                tvCity.setText("Москва");
-                tvQuestion.setText(getString(R.string.q_moscow));
-                btnA.setText(getString(R.string.a_moscow_1));
-                btnB.setText(getString(R.string.a_moscow_2));
-                btnC.setText(getString(R.string.a_moscow_3));
-                btnD.setText(getString(R.string.a_moscow_4));
                 ivA.setImageResource(R.drawable.moscow_1);
                 ivB.setImageResource(R.drawable.moscow_2);
                 ivC.setImageResource(R.drawable.moscow_3);
                 ivD.setImageResource(R.drawable.moscow_4);
-                correctAnswer = 2;
-                correctComment = getString(R.string.correct_moscow);
                 break;
-
             case "Париж":
-                tvCity.setText("Париж");
-                tvQuestion.setText(getString(R.string.q_paris));
-                btnA.setText(getString(R.string.a_paris_1));
-                btnB.setText(getString(R.string.a_paris_2));
-                btnC.setText(getString(R.string.a_paris_3));
-                btnD.setText(getString(R.string.a_paris_4));
                 ivA.setImageResource(R.drawable.paris_1);
                 ivB.setImageResource(R.drawable.paris_2);
                 ivC.setImageResource(R.drawable.paris_3);
                 ivD.setImageResource(R.drawable.paris_4);
-                correctAnswer = 3;
-                correctComment = getString(R.string.correct_paris);
                 break;
-
             case "Токио":
-                tvCity.setText("Токио");
-                tvQuestion.setText(getString(R.string.q_tokyo));
-                btnA.setText(getString(R.string.a_tokyo_1));
-                btnB.setText(getString(R.string.a_tokyo_2));
-                btnC.setText(getString(R.string.a_tokyo_3));
-                btnD.setText(getString(R.string.a_tokyo_4));
                 ivA.setImageResource(R.drawable.tokyo_1);
                 ivB.setImageResource(R.drawable.tokyo_2);
                 ivC.setImageResource(R.drawable.tokyo_3);
                 ivD.setImageResource(R.drawable.tokyo_4);
-                correctAnswer = 4;
-                correctComment = getString(R.string.correct_tokyo);
                 break;
-
             case "Нью-Йорк":
-                tvCity.setText("Нью-Йорк");
-                tvQuestion.setText(getString(R.string.q_newyork));
-                btnA.setText(getString(R.string.a_newyork_1));
-                btnB.setText(getString(R.string.a_newyork_2));
-                btnC.setText(getString(R.string.a_newyork_3));
-                btnD.setText(getString(R.string.a_newyork_4));
                 ivA.setImageResource(R.drawable.newyork_1);
                 ivB.setImageResource(R.drawable.newyork_2);
                 ivC.setImageResource(R.drawable.newyork_3);
                 ivD.setImageResource(R.drawable.newyork_4);
-                correctAnswer = 2;
-                correctComment = getString(R.string.correct_newyork);
                 break;
         }
 
